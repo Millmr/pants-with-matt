@@ -77,6 +77,9 @@ function GuideFor({ method }: { method: Method }) {
 
       <section className="stage" aria-live="polite">
         <div className="stage-art" key={`${index}-${finished ? "done" : ""}`}>
+          <span className={`step-badge${finished ? " is-done" : ""}`} aria-hidden="true">
+            {finished ? "✓" : index + 1}
+          </span>
           <PantsIllustration
             shape={step.shape}
             arrow={finished ? undefined : step.arrow}

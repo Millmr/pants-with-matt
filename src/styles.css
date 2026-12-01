@@ -563,6 +563,46 @@ a {
   padding: 12px;
   animation: art-in 0.35s ease both;
 }
+.stage-art {
+  position: relative;
+}
+.step-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--rivet);
+  color: #fff;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow:
+    0 0 0 3px var(--paper-2),
+    0 0 0 5px var(--thread);
+  animation: badge-in 0.3s ease both;
+}
+.step-badge.is-done {
+  background: var(--thread);
+  color: #1a1408;
+}
+@keyframes badge-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
 .stage-art .pants-illustration {
   max-height: 380px;
 }
@@ -910,6 +950,11 @@ a {
   }
   .stage-art .pants-illustration {
     max-height: 260px;
+  }
+  .step-badge {
+    min-width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
   }
   .stage-copy {
     min-height: 0;
