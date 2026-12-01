@@ -1,0 +1,13 @@
+# Render Blueprint: New → Blueprint, pick this repo, and Render creates the static site.
+services:
+  - type: web
+    name: pants-with-matt
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # Let /fold/ranger-roll etc. work on refresh.
+      - type: rewrite
+        source: /*
+        destination: /index.html
